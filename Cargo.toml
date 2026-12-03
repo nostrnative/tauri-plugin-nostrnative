@@ -26,6 +26,7 @@ urlencoding = { version = "2.1", optional = true }
 sha2 = { version = "0.10", optional = true }
 hkdf = { version = "0.12", optional = true }
 hex = { version = "0.4", optional = true }
+futures = { version = "0.3", optional = true }
 serde_cbor = { version = "0.11", optional = true }
 chrono = { version = "0.4", optional = true }
 
@@ -42,7 +43,7 @@ full = ["keys", "calendar", "profile", "messages", "bookmarks", "notes", "blosso
 keys = []
 relay = ["dep:nostr-relay-builder", "dep:nostr-database", "dep:nostr-lmdb"]
 virtual-fs = ["keys", "dep:serde_cbor", "dep:base64", "dep:chrono"]
-calendar = ["keys", "dep:hkdf", "dep:sha2", "dep:hex"]
+calendar = ["keys", "dep:hkdf", "dep:sha2", "dep:hex", "dep:futures"]
 profile = ["keys"]
 messages = ["keys"]
 bookmarks = ["keys", "dep:hex"]
