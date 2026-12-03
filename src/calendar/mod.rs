@@ -11,7 +11,7 @@ use crate::models::{
     CalendarEventRequest, CalendarEventResponse, CalendarRequest, DecryptEventRequest,
     DecryptedEventFields, PnsDerivedKeys,
 };
-use crate::utils::{get_client, get_event_bech32, parse_public_key};
+use crate::utils::{get_client, get_connected_client, get_event_bech32, parse_public_key};
 
 const SALT: &[u8] = b"app-sync-v1";
 
@@ -72,7 +72,7 @@ pub async fn fetch_calendar_events_core(
     } else {
         Keys::generate()
     };
-    let client = get_client(&app_keys, relays).await?;
+    let (client, connected_relays) = get_connected_client(&app_keys, relays).await?;
 
     let mut authors_pks = vec![public_key];
     if let Some(auths) = &authors {
@@ -109,7 +109,8 @@ pub async fn fetch_calendar_events_core(
     // The pool de-duplicates events by id across filters and relays.
     let events = client
         .pool()
-        .fetch_events(
+        .fetch_events_from(
+            connected_relays,
             final_filters,
             Duration::from_secs(10),
             ReqExitPolicy::ExitOnEOSE,
